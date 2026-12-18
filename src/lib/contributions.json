@@ -34,10 +34,10 @@
     "number": 862,
     "title": "fix(keyboard): preserve typed words when inserting emoji from picker",
     "url": "https://github.com/scribe-org/Scribe-Android/pull/862",
-    "status": "open",
+    "status": "merged",
     "openedAt": "2026-12-16T08:27:57Z",
-    "closedAt": null,
-    "mergedAt": null
+    "closedAt": "2026-12-18T16:53:35Z",
+    "mergedAt": "2026-12-18T16:53:35Z"
   },
   {
     "repository": "scribe-org/Scribe-Android",
