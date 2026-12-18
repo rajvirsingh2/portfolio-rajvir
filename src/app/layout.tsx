@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
-import { RobotBuddy } from "@/components/ui/RobotBuddy";
 import { ConsoleEasterEgg } from "@/components/ui/ConsoleEasterEgg";
-import { ReactiveBackground, MouseGlow } from "@/components/ui/ReactiveBackground";
+import { ReactiveBackground } from "@/components/ui/ReactiveBackground";
+import { ScrollNavigation } from "@/components/layout/ScrollNavigation";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -25,6 +25,14 @@ const spaceGrotesk = Space_Grotesk({
   display: "swap",
 });
 
+const editorial = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  variable: "--font-editorial",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Rajvir Singh | Software Engineer",
@@ -37,19 +45,20 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} dark antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${editorial.variable} antialiased`} suppressHydrationWarning>
       <body className="min-h-screen">
-        {/* Apply the stored theme before paint to avoid a flash. SSR defaults
-            to dark (the .dark class above); this only flips to light when the
-            visitor previously chose it. */}
+        {/* Honor the visitor's stored preference before the page paints. */}
         <Script id="theme-init" strategy="beforeInteractive">
           {`(function(){try{var t=localStorage.getItem('theme');var c=document.documentElement.classList;if(t==='light')c.remove('dark');else if(t==='dark')c.add('dark');}catch(e){}})();`}
         </Script>
-        <Navbar />
-        <ReactiveBackground />
-        <MouseGlow />
-        <main className="pt-20">{children}</main>
-        <RobotBuddy />
+        <ScrollNavigation>
+          <Navbar />
+          <ReactiveBackground />
+          <main className="pt-20">{children}</main>
+        </ScrollNavigation>
+        <div className="site-intro" aria-hidden="true">
+          <span className="site-intro-mark">RS<span>.</span></span>
+        </div>
         <ConsoleEasterEgg />
       </body>
     </html>

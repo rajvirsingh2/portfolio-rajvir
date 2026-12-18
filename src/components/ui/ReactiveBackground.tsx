@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   motion,
   AnimatePresence,
@@ -9,58 +9,106 @@ import {
   useTransform,
 } from "framer-motion";
 
-/**
- * ReactiveBackground - A mouse-reactive gradient spotlight that follows
- * the cursor across the entire page, combined with a subtle dot grid
- * and animated gradient mesh. Creates a premium "Vercel/Stripe" feel.
- */
+/** A fluid, velocity-sensitive window into a second layer of the background. */
 export function ReactiveBackground() {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const reveal = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePosition({ x: e.clientX, y: e.clientY });
+    const node = reveal.current;
+    if (!node) return;
+    const preference = matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+    let frame = 0;
+    let x = 0;
+    let y = 0;
+    let targetX = 0;
+    let targetY = 0;
+    let radius = 0;
+    let active = false;
+
+    const draw = () => {
+      frame = 0;
+      const dx = targetX - x;
+      const dy = targetY - y;
+      const targetRadius = active ? 158 : 0;
+      const speed = Math.min(Math.hypot(dx, dy) / 140, 1);
+      const direction = Math.atan2(dy, dx);
+      x += dx * 0.18;
+      y += dy * 0.18;
+      radius += (targetRadius - radius) * 0.16;
+
+      if (radius < 0.8 && !active) {
+        radius = 0;
+        node.style.clipPath = "circle(0px at 0 0)";
+        return;
+      }
+
+      // Pull the rear of the reveal along its path, then use quadratic curves
+      // between points so the boundary stretches like a drop of liquid.
+      const points = Array.from({ length: 12 }, (_, index) => {
+        const angle = index * Math.PI * 2 / 12;
+        const stretch = Math.cos(angle - direction);
+        const wave = Math.sin(angle * 3 + direction) * (0.035 + speed * 0.08);
+        const r = radius * (1 + wave + speed * (0.18 * stretch * stretch - 0.2 * stretch));
+        return { x: x + Math.cos(angle) * r, y: y + Math.sin(angle) * r };
+      });
+      const midpoint = (a: typeof points[number], b: typeof points[number]) =>
+        `${((a.x + b.x) / 2).toFixed(1)} ${((a.y + b.y) / 2).toFixed(1)}`;
+      const first = midpoint(points[11], points[0]);
+      const path = points.map((point, i) =>
+        `Q ${point.x.toFixed(1)} ${point.y.toFixed(1)} ${midpoint(point, points[(i + 1) % points.length])}`
+      ).join(" ");
+      node.style.clipPath = `path("M ${first} ${path} Z")`;
+      node.style.setProperty("--liquid-x", `${x}px`);
+      node.style.setProperty("--liquid-y", `${y}px`);
+
+      if (Math.hypot(dx, dy) > 0.5 || Math.abs(radius - targetRadius) > 0.5) {
+        frame = requestAnimationFrame(draw);
+      }
     };
-    window.addEventListener("mousemove", handleMouseMove);
-    return () => window.removeEventListener("mousemove", handleMouseMove);
+
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(draw); };
+    const move = (event: PointerEvent) => {
+      if (!preference.matches || event.pointerType !== "mouse") return;
+      if (!active && radius === 0) {
+        x = event.clientX;
+        y = event.clientY;
+      }
+      targetX = event.clientX;
+      targetY = event.clientY;
+      active = true;
+      schedule();
+    };
+    const leave = () => { active = false; schedule(); };
+    const reset = () => {
+      if (preference.matches) return;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      active = false;
+      radius = 0;
+      node.style.clipPath = "circle(0px at 0 0)";
+    };
+
+    window.addEventListener("pointermove", move, { passive: true });
+    document.documentElement.addEventListener("pointerleave", leave);
+    window.addEventListener("blur", leave);
+    preference.addEventListener("change", reset);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", move);
+      document.documentElement.removeEventListener("pointerleave", leave);
+      window.removeEventListener("blur", leave);
+      preference.removeEventListener("change", reset);
+    };
   }, []);
 
   return (
-    <>
-      {/* Hidden Typography revealed by flashlight */}
-      <div
-        className="fixed inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden opacity-50"
-        style={{
-          // The magic: the text is masked and ONLY visible in a 350px radius around the mouse
-          maskImage: `radial-gradient(400px circle at ${mousePosition.x}px ${mousePosition.y}px, black, transparent 100%)`,
-          WebkitMaskImage: `radial-gradient(400px circle at ${mousePosition.x}px ${mousePosition.y}px, black, transparent 100%)`,
-        }}
-      >
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center justify-center text-center select-none w-full">
-          <div
-            className="text-[12vw] leading-[0.85] font-black tracking-tighter text-transparent"
-            style={{ WebkitTextStroke: "1px var(--hero-ghost)" }}
-          >
-            ENGINEER
-            <br />
-            DEVELOPER
-            <br />
-            CREATOR
-          </div>
-        </div>
+    <div ref={reveal} className="liquid-reveal" aria-hidden="true">
+      <div className="liquid-grid" />
+      <div className="liquid-type">
+        RAJVIR<br />SINGH
       </div>
-
-      {/* Mouse-reactive ultra-minimalist spotlight */}
-      <div
-        className="fixed inset-0 z-[1] pointer-events-none transition-opacity duration-300"
-        style={{
-          background: `
-            radial-gradient(300px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(var(--fg-rgb), 0.04), transparent 60%),
-            radial-gradient(800px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(var(--fg-rgb), 0.02), transparent 50%)
-          `,
-        }}
-      />
-    </>
+      <div className="liquid-colour" />
+    </div>
   );
 }
 
@@ -100,6 +148,7 @@ export function MouseGlow() {
   const pillY = useTransform(sy, (v) => v + 8);
 
   useEffect(() => {
+    if (!matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) return;
     let last: { x: number; y: number } | null = null;
     let speedEma = 0;
     let tripActive = false;
@@ -164,7 +213,7 @@ export function MouseGlow() {
   return (
     <>
       <motion.div
-        className="pointer-events-none fixed top-0 left-0 z-[100] hidden lg:block"
+        className="cursor-companion pointer-events-none fixed top-0 left-0 z-[100] hidden lg:block"
         style={{ x: sx, y: sy }}
       >
         <motion.div style={{ rotate: tripping ? 0 : sTilt }}>
@@ -237,7 +286,7 @@ export function MouseGlow() {
             exit={{ opacity: 0, scale: 0.7 }}
             transition={{ duration: 0.15 }}
             style={{ x: pillX, y: pillY }}
-            className={`pointer-events-none fixed left-0 top-0 z-[101] hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0d1117]/95 border shadow-[0_4px_20px_rgba(0,0,0,0.5)] font-mono text-[11px] whitespace-nowrap ${
+            className={`cursor-companion pointer-events-none fixed left-0 top-0 z-[101] hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#0d1117]/95 border shadow-[0_4px_20px_rgba(0,0,0,0.5)] font-mono text-[11px] whitespace-nowrap ${
               tripping ? "border-red-400/40 text-red-300" : "border-emerald-400/30 text-emerald-300"
             }`}
           >

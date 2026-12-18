@@ -1,6 +1,5 @@
 import { projects } from "@/lib/data";
-import { notFound } from "next/navigation";
-import ProjectDetailClient from "./ProjectDetailClient";
+import { notFound, redirect } from "next/navigation";
 
 // Generate static paths for all projects
 export function generateStaticParams() {
@@ -22,5 +21,5 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
   const project = projects.find((p) => p.slug === resolvedParams.slug);
   if (!project) notFound();
 
-  return <ProjectDetailClient project={project} />;
+  redirect(`/#project-${project.slug}`);
 }

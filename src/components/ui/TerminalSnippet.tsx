@@ -2,24 +2,20 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
-import { useRouter } from "next/navigation";
+import { scrollToSection, sectionIds } from "@/components/layout/ScrollNavigation";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 export type TerminalLine = { text: string; type: "cmd" | "system" | "output" | "success" | "error" };
 
 const defaultLines: TerminalLine[] = [
   { text: "$ ./rajvir --info", type: "cmd" },
-  { text: "> Loading profile...", type: "system" },
-  { text: "Education : ABV-Indian Institute of Information Technology", type: "output" },
-  { text: "Degree    : Integrated B.Tech + M.Tech in IT", type: "output" },
-  { text: "Timeline  : 2022 — 2027", type: "output" },
-  { text: "Roles     : [Software Engineer, Android Engineer, ML Researcher]", type: "output" },
-  { text: "Skills    : [Go, Kotlin, Python, Next.js, PyTorch]", type: "output" },
-  { text: "Coffee    : [████████░░] 80% — refill scheduled", type: "output" },
-  { text: "Status    : Ready to build scalable systems.", type: "success" },
-  { text: "> Type 'rajvir' for the full story, 'help' for commands, or a page name to navigate.", type: "system" },
+  { text: "Rajvir Singh · Software engineer", type: "output" },
+  { text: "IIIT Gwalior · B.Tech + M.Tech IT (2022–2027)", type: "output" },
+  { text: "Go · Kotlin · Python · PyTorch", type: "output" },
+  { text: "Research: continual learning for deepfake detection", type: "output" },
+  { text: "Open source: Wikipedia, Commons, Scribe", type: "success" },
+  { text: "Type 'help' for commands or 'rajvir' for the full story.", type: "system" },
 ];
-
-const VALID_PAGES = ["about", "projects", "open-source", "experience", "contact", "home"];
 
 function easterEgg(cmd: string): TerminalLine[] | null {
   if (cmd === "friends") {
@@ -85,31 +81,38 @@ function easterEgg(cmd: string): TerminalLine[] | null {
   return null;
 }
 
-export function TerminalSnippet({ lines = defaultLines }: { lines?: TerminalLine[] }) {
-  const [visibleLines, setVisibleLines] = useState<number>(0);
+export function TerminalSnippet({ lines = defaultLines, className = "" }: { lines?: TerminalLine[]; className?: string }) {
+  const [visibleLines, setVisibleLines] = useState(() => Math.min(3, lines.length));
   const [history, setHistory] = useState<TerminalLine[]>([]);
   const [inputValue, setInputValue] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
+  const reduceMotion = usePrefersReducedMotion();
+  const shownLineCount = reduceMotion ? lines.length : visibleLines;
+  const navigationTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    if (reduceMotion) return;
     const timer = setInterval(() => {
       setVisibleLines((v) => {
         if (v < lines.length) return v + 1;
         clearInterval(timer);
         return v;
       });
-    }, 400);
+    }, 250);
     return () => clearInterval(timer);
-  }, [lines]);
+  }, [lines, reduceMotion]);
+
+  useEffect(() => () => {
+    if (navigationTimer.current) clearTimeout(navigationTimer.current);
+  }, []);
 
   // Auto-scroll logic inside the container
   useEffect(() => {
     if (containerRef.current) {
       containerRef.current.scrollTop = containerRef.current.scrollHeight;
     }
-  }, [visibleLines, history]);
+  }, [shownLineCount, history]);
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
@@ -150,13 +153,14 @@ export function TerminalSnippet({ lines = defaultLines }: { lines?: TerminalLine
         return;
       }
 
-      if (VALID_PAGES.includes(cmd)) {
-        const path = cmd === "home" ? "/" : `/${cmd}`;
-        newHistory.push({ text: `> Navigating to ${path}...`, type: "system" });
+      const section = sectionIds.find((id) => id === cmd);
+      if (section) {
+        newHistory.push({ text: `> Scrolling to #${section}...`, type: "system" });
         setHistory(newHistory);
         setInputValue("");
-        setTimeout(() => {
-          router.push(path);
+        if (navigationTimer.current) clearTimeout(navigationTimer.current);
+        navigationTimer.current = setTimeout(() => {
+          scrollToSection(section);
         }, 500);
       } else {
         const egg = easterEgg(cmd);
@@ -174,18 +178,15 @@ export function TerminalSnippet({ lines = defaultLines }: { lines?: TerminalLine
     }
   };
 
-  const isInitialDone = visibleLines >= lines.length;
-  const displayLines = [...lines.slice(0, visibleLines), ...history];
+  const isInitialDone = shownLineCount >= lines.length;
+  const displayLines = [...lines.slice(0, shownLineCount), ...history];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.8 }}
-      className="w-full max-w-2xl mx-auto mt-16 text-left"
+    <div
+      className={`w-full max-w-2xl mx-auto text-left ${className}`}
     >
       <div
-        className="rounded-xl overflow-hidden bg-[#0d1117] border border-white/10 shadow-2xl shadow-emerald-500/[0.04] hover:border-white/15 transition-colors duration-300"
+        className="terminal-window rounded-xl overflow-hidden bg-[#0d1117] border border-white/10 transition-colors duration-300"
         onClick={() => isInitialDone && inputRef.current?.focus()}
       >
         {/* Terminal Header */}
@@ -201,12 +202,12 @@ export function TerminalSnippet({ lines = defaultLines }: { lines?: TerminalLine
         {/* Terminal Body */}
         <div 
           ref={containerRef}
-          className="p-5 font-mono text-sm leading-relaxed overflow-y-auto max-h-[300px]"
+          className="p-4 sm:p-5 font-mono text-[13px] sm:text-sm leading-relaxed overflow-y-auto h-[300px]"
         >
           {displayLines.map((line, i) => (
             <motion.div
               key={i}
-              initial={{ opacity: 0, x: -5 }}
+              initial={reduceMotion ? false : { opacity: 0, x: -5 }}
               animate={{ opacity: 1, x: 0 }}
               className={`
                 ${line.type === "cmd" ? "text-blue-400" : ""}
@@ -233,12 +234,13 @@ export function TerminalSnippet({ lines = defaultLines }: { lines?: TerminalLine
                 onKeyDown={handleKeyDown}
                 className="flex-1 bg-transparent outline-none text-white font-mono caret-white/60 placeholder-white/20"
                 spellCheck={false}
-                autoFocus
+                aria-label="Terminal command"
+                placeholder="Type help"
               />
             </div>
           )}
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useReducedMotion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/lib/usePrefersReducedMotion";
 
 /**
  * Typewriter — cycles through phrases with type/erase rhythm and a
@@ -21,7 +21,7 @@ export function Typewriter({
   holdMs?: number;
   className?: string;
 }) {
-  const reduceMotion = useReducedMotion();
+  const reduceMotion = usePrefersReducedMotion();
   const [phraseIndex, setPhraseIndex] = useState(0);
   const [charCount, setCharCount] = useState(0);
   const [erasing, setErasing] = useState(false);
@@ -43,8 +43,11 @@ export function Typewriter({
       return () => clearTimeout(t);
     }
     if (erasing && charCount === 0) {
-      setErasing(false);
-      setPhraseIndex((i) => (i + 1) % phrases.length);
+      const t = setTimeout(() => {
+        setErasing(false);
+        setPhraseIndex((i) => (i + 1) % phrases.length);
+      }, 0);
+      return () => clearTimeout(t);
     }
   }, [charCount, erasing, phraseIndex, phrases, typingMs, erasingMs, holdMs, reduceMotion]);
 

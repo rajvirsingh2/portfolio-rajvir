@@ -20,7 +20,7 @@ export function ConsoleEasterEgg() {
       styles.big
     );
     console.log(
-      "%cThe robot buddy sees everything... even your console.",
+      "%cWelcome to the code behind the portfolio.",
       styles.sub
     );
     console.log(

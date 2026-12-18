@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import { usePathname } from "next/navigation";
+import { useActiveSection } from "@/components/layout/ScrollNavigation";
 import { motion, AnimatePresence } from "framer-motion";
 
 const emotions = ["happy", "curious", "wave", "sleep", "excited", "loading", "point", "smile", "spin", "jump", "shy"] as const;
@@ -41,7 +41,7 @@ export function RobotBuddy() {
   const [message, setMessage] = useState(messages.loading[0]);
   const [position, setPosition] = useState({ x: 0, y: 0 });
   const [isVisible, setIsVisible] = useState(false);
-  const pathname = usePathname();
+  const section = useActiveSection();
 
   // Show immediately and start with loading state
   useEffect(() => {
@@ -58,7 +58,7 @@ export function RobotBuddy() {
       setTimeout(() => setShowBubble(false), 4000);
     }, 6000);
 
-    return () => clearTimeout(loadingTimer);
+    return () => { clearTimeout(initTimer); clearTimeout(loadingTimer); };
   }, []);
 
   // Cycle emotions after initial loading
@@ -82,7 +82,7 @@ export function RobotBuddy() {
   useEffect(() => {
     const move = () => {
       setPosition({
-        x: Math.random() * 80 - 40,
+        x: Math.random() * 56 - 28,
         y: Math.random() * 60 - 30,
       });
     };
@@ -98,32 +98,29 @@ export function RobotBuddy() {
     setTimeout(() => setShowBubble(false), 3000);
   }, []);
 
-  // React to page changes
+  // React to the visible section as the visitor scrolls.
   useEffect(() => {
-    if (!pathname || !isVisible) return;
+    if (!isVisible) return;
     
     let pageMessage = "";
     let pageEmotion: Emotion = "happy";
 
-    if (pathname === "/") {
+    if (section === "home") {
       pageMessage = "Welcome home!";
       pageEmotion = "wave";
-    } else if (pathname === "/about") {
+    } else if (section === "about") {
       pageMessage = "Let me tell you about Rajvir...";
       pageEmotion = "point";
-    } else if (pathname === "/projects") {
+    } else if (section === "projects") {
       pageMessage = "Check out these cool projects!";
       pageEmotion = "excited";
-    } else if (pathname.startsWith("/projects/")) {
-      pageMessage = "Wow, diving into the details!";
-      pageEmotion = "curious";
-    } else if (pathname === "/open-source") {
+    } else if (section === "open-source") {
       pageMessage = "Let's ship some open-source fixes!";
       pageEmotion = "excited";
-    } else if (pathname === "/experience") {
+    } else if (section === "experience") {
       pageMessage = "Lots of great experience here!";
       pageEmotion = "smile";
-    } else if (pathname === "/contact") {
+    } else if (section === "contact") {
       pageMessage = "Don't be shy, say hi!";
       pageEmotion = "wave";
     }
@@ -137,7 +134,7 @@ export function RobotBuddy() {
       const hideTimer = setTimeout(() => setShowBubble(false), 4000);
       return () => { clearTimeout(timer); clearTimeout(hideTimer); };
     }
-  }, [pathname, isVisible]);
+  }, [section, isVisible]);
 
   if (!isVisible) return null;
 
