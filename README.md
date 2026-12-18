@@ -18,6 +18,12 @@ Open [http://localhost:3000](http://localhost:3000) with your browser to see the
 
 You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
 
+## Open-source contributions
+
+The `/open-source` page reads the public pull-request history in `src/lib/contributions.json`. It defaults to contributions to repositories outside `rajvirsingh2` and includes a filter for all public repositories.
+
+Run `npm run sync:contributions` to refresh the data from GitHub. The `Sync GitHub contributions` GitHub Actions workflow runs every Monday at 9:17 AM IST and can also be started manually. It commits the refreshed snapshot to the default branch when PRs are opened, merged, closed, or otherwise changed. A successful website deployment of that commit publishes the refreshed data.
+
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
 ## Learn More

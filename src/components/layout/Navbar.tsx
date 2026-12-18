@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-import { Home, User, FolderGit2, Briefcase, Mail } from "lucide-react";
+import { Home, User, FolderGit2, Briefcase, Mail, GitPullRequest } from "lucide-react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 
 const links = [
   { href: "/", label: "Home", icon: Home },
   { href: "/about", label: "About", icon: User },
   { href: "/projects", label: "Projects", icon: FolderGit2 },
+  { href: "/open-source", label: "Open Source", icon: GitPullRequest },
   { href: "/experience", label: "Experience", icon: Briefcase },
   { href: "/contact", label: "Contact", icon: Mail },
 ];
@@ -29,6 +30,7 @@ export function Navbar() {
         className="px-2 font-display text-foreground font-bold text-lg tracking-tight hover:opacity-80 transition-opacity duration-200"
         data-hover
         aria-label="Home"
+        aria-current={pathname === "/" ? "page" : undefined}
       >
         RS<span className="text-emerald-400">.</span>
       </Link>
@@ -44,7 +46,7 @@ export function Navbar() {
               key={link.href}
               href={link.href}
               data-hover
-              className={`relative px-4 py-2 text-sm font-medium rounded-xl transition-colors duration-200 ${
+              className={`relative px-3 lg:px-4 py-2 text-sm font-medium whitespace-nowrap rounded-xl transition-colors duration-200 ${
                 active ? "text-foreground" : "text-foreground/40 hover:text-foreground/80"
               }`}
             >
@@ -72,7 +74,7 @@ export function Navbar() {
               href={link.href}
               data-hover
               aria-label={link.label}
-              className={`relative p-2.5 rounded-xl transition-colors duration-200 ${
+              className={`relative p-1.5 sm:p-2.5 rounded-xl transition-colors duration-200 ${link.href === "/" ? "hidden sm:block" : ""} ${
                 active ? "text-emerald-300 bg-foreground/[0.07]" : "text-foreground/40 hover:text-foreground/70"
               }`}
             >

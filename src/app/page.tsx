@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, GitPullRequest } from "lucide-react";
 import { TerminalSnippet } from "@/components/ui/TerminalSnippet";
 import { Typewriter } from "@/components/ui/Typewriter";
 import { Magnetic } from "@/components/ui/Magnetic";
@@ -141,6 +141,17 @@ export default function HomePage() {
                 className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-foreground/[0.04] border border-foreground/[0.08] text-foreground/70 text-sm font-medium hover:bg-foreground/[0.08] hover:border-foreground/[0.14] hover:text-foreground transition-all duration-200 font-mono"
               >
                 About Me <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
+              </Link>
+            </Magnetic>
+
+            <Magnetic strength={0.25}>
+              <Link
+                href="/open-source"
+                data-hover
+                data-cursor="gh pr list"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-foreground/[0.04] border border-foreground/[0.08] text-foreground/70 text-sm font-medium hover:bg-foreground/[0.08] hover:border-foreground/[0.14] hover:text-foreground transition-all duration-200 font-mono"
+              >
+                <GitPullRequest className="w-4 h-4 text-emerald-400" /> Open Source <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
               </Link>
             </Magnetic>
           </motion.div>

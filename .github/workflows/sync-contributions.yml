@@ -1,0 +1,45 @@
+name: Sync GitHub contributions
+
+on:
+  schedule:
+    # Every Monday at 9:17 AM IST.
+    - cron: '47 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-contributions
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Fetch public pull requests
+        run: npm run sync:contributions
+
+      - name: Commit updated snapshot
+        run: |
+          git add src/lib/contributions.json
+          if git diff --cached --quiet; then
+            echo 'Contribution history is up to date.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'chore: sync GitHub contributions'
+          git pull --rebase
+          git push

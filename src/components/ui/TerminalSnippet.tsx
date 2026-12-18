@@ -19,7 +19,7 @@ const defaultLines: TerminalLine[] = [
   { text: "> Type 'rajvir' for the full story, 'help' for commands, or a page name to navigate.", type: "system" },
 ];
 
-const VALID_PAGES = ["about", "projects", "experience", "contact", "home"];
+const VALID_PAGES = ["about", "projects", "open-source", "experience", "contact", "home"];
 
 function easterEgg(cmd: string): TerminalLine[] | null {
   if (cmd === "friends") {
@@ -33,7 +33,7 @@ function easterEgg(cmd: string): TerminalLine[] | null {
   }
   if (cmd === "help") {
     return [
-      { text: "Available: rajvir | about | projects | experience | contact | home", type: "output" },
+      { text: "Available: rajvir | about | projects | open-source | experience | contact | home", type: "output" },
       { text: "Also try: whoami, ls, sudo, coffee, rm -rf /, friends", type: "system" },
     ];
   }
@@ -49,13 +49,14 @@ function easterEgg(cmd: string): TerminalLine[] | null {
       { text: "Flagship   : Ascend — Go + Redis Streams, <15ms quest completions,", type: "output" },
       { text: "             self-hosted Phi-3 LoRA quest engine. Zero third-party AI APIs.", type: "output" },
       { text: "GitHub     : 26 public repos, Kotlin-heavy. OSS: Wikipedia Android, Mifos.", type: "output" },
+      { text: "Open Source: Wikipedia Android, Wikimedia Commons, Scribe Android. Type 'open-source' to explore pull requests.", type: "output" },
       { text: "Leadership : Led 4-dev Android team; ran 10-person promo team (+20% turnout)", type: "output" },
       { text: "Weakness   : Cannot leave a slow query unoptimized. It's a problem.", type: "output" },
       { text: "Status     : Open to internships & freelance — type 'contact'", type: "success" },
     ];
   }
   if (cmd === "ls") {
-    return [{ text: "about/  projects/  experience/  contact/  secrets/ [ACCESS DENIED]", type: "output" }];
+    return [{ text: "about/  projects/  open-source/  experience/  contact/  secrets/ [ACCESS DENIED]", type: "output" }];
   }
   if (cmd === "whoami") {
     return [{ text: "guest — but Rajvir would love an upgrade. Try 'contact'.", type: "output" }];

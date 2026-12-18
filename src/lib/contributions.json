@@ -1,0 +1,242 @@
+[
+  {
+    "repository": "wikimedia/apps-android-wikipedia",
+    "number": 7282,
+    "title": "Fix game countdown across daylight-saving transitions",
+    "url": "https://github.com/wikimedia/apps-android-wikipedia/pull/7282",
+    "status": "open",
+    "openedAt": "2026-12-18T04:37:33Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "commons-app/apps-android-commons",
+    "number": 7620,
+    "title": "bookmarks: preserve Commons categories in backups",
+    "url": "https://github.com/commons-app/apps-android-commons/pull/7620",
+    "status": "open",
+    "openedAt": "2026-12-17T16:06:22Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "commons-app/apps-android-commons",
+    "number": 7611,
+    "title": "Fix WAV sharing for audio/wav MIME type",
+    "url": "https://github.com/commons-app/apps-android-commons/pull/7611",
+    "status": "merged",
+    "openedAt": "2026-12-16T16:23:36Z",
+    "closedAt": "2026-12-17T01:39:25Z",
+    "mergedAt": "2026-12-17T01:39:25Z"
+  },
+  {
+    "repository": "scribe-org/Scribe-Android",
+    "number": 862,
+    "title": "fix(keyboard): preserve typed words when inserting emoji from picker",
+    "url": "https://github.com/scribe-org/Scribe-Android/pull/862",
+    "status": "open",
+    "openedAt": "2026-12-16T08:27:57Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "scribe-org/Scribe-Android",
+    "number": 847,
+    "title": "fix(download): keep failed replacements retryable and preserve update-check state",
+    "url": "https://github.com/scribe-org/Scribe-Android/pull/847",
+    "status": "merged",
+    "openedAt": "2026-12-13T13:26:51Z",
+    "closedAt": "2026-12-15T20:12:12Z",
+    "mergedAt": "2026-12-15T20:12:12Z"
+  },
+  {
+    "repository": "scribe-org/Scribe-Android",
+    "number": 830,
+    "title": "fix(keyboard): return to primary symbols from symbol-shift layout",
+    "url": "https://github.com/scribe-org/Scribe-Android/pull/830",
+    "status": "merged",
+    "openedAt": "2026-12-09T12:05:35Z",
+    "closedAt": "2026-12-10T17:35:37Z",
+    "mergedAt": "2026-12-10T17:35:37Z"
+  },
+  {
+    "repository": "rajvirsingh2/portfolio-rajvir",
+    "number": 3,
+    "title": "Feature/about page redesign",
+    "url": "https://github.com/rajvirsingh2/portfolio-rajvir/pull/3",
+    "status": "merged",
+    "openedAt": "2026-06-13T00:42:05Z",
+    "closedAt": "2026-06-13T00:43:29Z",
+    "mergedAt": "2026-06-13T00:43:29Z"
+  },
+  {
+    "repository": "rajvirsingh2/portfolio-rajvir",
+    "number": 2,
+    "title": "Claude/amazing wozniak 06c4dc",
+    "url": "https://github.com/rajvirsingh2/portfolio-rajvir/pull/2",
+    "status": "merged",
+    "openedAt": "2026-06-13T00:27:41Z",
+    "closedAt": "2026-06-13T00:34:22Z",
+    "mergedAt": "2026-06-13T00:34:22Z"
+  },
+  {
+    "repository": "rajvirsingh2/portfolio-rajvir",
+    "number": 1,
+    "title": "feat: redesign about page and improve name hover effect",
+    "url": "https://github.com/rajvirsingh2/portfolio-rajvir/pull/1",
+    "status": "merged",
+    "openedAt": "2026-06-12T23:56:31Z",
+    "closedAt": "2026-06-12T23:56:40Z",
+    "mergedAt": "2026-06-12T23:56:40Z"
+  },
+  {
+    "repository": "rajvirsingh2/ascend",
+    "number": 10,
+    "title": "Update docs and .gitignore",
+    "url": "https://github.com/rajvirsingh2/ascend/pull/10",
+    "status": "merged",
+    "openedAt": "2026-06-10T23:26:44Z",
+    "closedAt": "2026-06-10T23:26:56Z",
+    "mergedAt": "2026-06-10T23:26:56Z"
+  },
+  {
+    "repository": "rajvirsingh2/ascend",
+    "number": 9,
+    "title": "Fix midnight quest drops, streaks, notification delivery; unify XP engine",
+    "url": "https://github.com/rajvirsingh2/ascend/pull/9",
+    "status": "merged",
+    "openedAt": "2026-06-10T21:49:17Z",
+    "closedAt": "2026-06-10T21:49:38Z",
+    "mergedAt": "2026-06-10T21:49:38Z"
+  },
+  {
+    "repository": "rajvirsingh2/ascend",
+    "number": 8,
+    "title": "Fix Android compilation syntax errors and unresolved references",
+    "url": "https://github.com/rajvirsingh2/ascend/pull/8",
+    "status": "merged",
+    "openedAt": "2026-06-10T14:52:51Z",
+    "closedAt": "2026-06-10T15:28:52Z",
+    "mergedAt": "2026-06-10T15:28:52Z"
+  },
+  {
+    "repository": "rajvirsingh2/ascend",
+    "number": 7,
+    "title": "Fix midnight quest drops, activity streaks, notification delivery; un…",
+    "url": "https://github.com/rajvirsingh2/ascend/pull/7",
+    "status": "merged",
+    "openedAt": "2026-06-10T14:43:53Z",
+    "closedAt": "2026-06-10T14:49:16Z",
+    "mergedAt": "2026-06-10T14:49:16Z"
+  },
+  {
+    "repository": "rajvirsingh2/ascend",
+    "number": 6,
+    "title": "fix: free-skip off-by-one, quest-generation 504, and KT-73255 warnings",
+    "url": "https://github.com/rajvirsingh2/ascend/pull/6",
+    "status": "merged",
+    "openedAt": "2026-06-07T20:15:28Z",
+    "closedAt": "2026-06-07T20:42:20Z",
+    "mergedAt": "2026-06-07T20:42:20Z"
+  },
+  {
+    "repository": "rajvirsingh2/ascend",
+    "number": 3,
+    "title": "[WIP] Fix failing GitHub Actions job Deploy to EC2",
+    "url": "https://github.com/rajvirsingh2/ascend/pull/3",
+    "status": "merged",
+    "openedAt": "2026-06-07T14:48:52Z",
+    "closedAt": "2026-06-07T17:01:44Z",
+    "mergedAt": "2026-06-07T17:01:44Z"
+  },
+  {
+    "repository": "rajvirsingh2/ascend",
+    "number": 2,
+    "title": "Potential fix for code scanning alert no. 9: Workflow does not contain permissions",
+    "url": "https://github.com/rajvirsingh2/ascend/pull/2",
+    "status": "merged",
+    "openedAt": "2026-06-04T23:13:26Z",
+    "closedAt": "2026-06-04T23:23:10Z",
+    "mergedAt": "2026-06-04T23:23:10Z"
+  },
+  {
+    "repository": "rajvirsingh2/ascend",
+    "number": 1,
+    "title": "Fix GitHub Actions lint job by upgrading golangci-lint pipeline to Go 1.25-compatible tooling",
+    "url": "https://github.com/rajvirsingh2/ascend/pull/1",
+    "status": "merged",
+    "openedAt": "2026-06-04T21:54:40Z",
+    "closedAt": "2026-06-04T22:26:37Z",
+    "mergedAt": "2026-06-04T22:26:37Z"
+  },
+  {
+    "repository": "wikimedia/apps-android-wikipedia",
+    "number": 6440,
+    "title": "Handle notification permission in BaseActivity",
+    "url": "https://github.com/wikimedia/apps-android-wikipedia/pull/6440",
+    "status": "closed",
+    "openedAt": "2026-03-24T17:35:59Z",
+    "closedAt": "2026-06-06T13:03:29Z",
+    "mergedAt": null
+  },
+  {
+    "repository": "rajvirsingh2/CosmicCompass",
+    "number": 1,
+    "title": "CircleCI Commit",
+    "url": "https://github.com/rajvirsingh2/CosmicCompass/pull/1",
+    "status": "closed",
+    "openedAt": "2025-06-28T16:44:26Z",
+    "closedAt": "2026-12-16T08:51:41Z",
+    "mergedAt": null
+  },
+  {
+    "repository": "rajvirsingh2/Twaran-25",
+    "number": 4,
+    "title": "login page",
+    "url": "https://github.com/rajvirsingh2/Twaran-25/pull/4",
+    "status": "merged",
+    "openedAt": "2025-02-07T17:37:21Z",
+    "closedAt": "2025-02-07T17:38:18Z",
+    "mergedAt": "2025-02-07T17:38:18Z"
+  },
+  {
+    "repository": "rajvirsingh2/Twaran-25",
+    "number": 3,
+    "title": "Merge pull request #2 from rajvirsingh2/main",
+    "url": "https://github.com/rajvirsingh2/Twaran-25/pull/3",
+    "status": "merged",
+    "openedAt": "2025-02-07T06:20:54Z",
+    "closedAt": "2025-02-07T06:21:03Z",
+    "mergedAt": "2025-02-07T06:21:03Z"
+  },
+  {
+    "repository": "rajvirsingh2/Twaran-25",
+    "number": 2,
+    "title": "Merge pull request #1 from rajvirsingh2/development",
+    "url": "https://github.com/rajvirsingh2/Twaran-25/pull/2",
+    "status": "merged",
+    "openedAt": "2025-02-07T06:20:28Z",
+    "closedAt": "2025-02-07T06:20:37Z",
+    "mergedAt": "2025-02-07T06:20:37Z"
+  },
+  {
+    "repository": "rajvirsingh2/Twaran-25",
+    "number": 1,
+    "title": "Build Issue Fixed",
+    "url": "https://github.com/rajvirsingh2/Twaran-25/pull/1",
+    "status": "merged",
+    "openedAt": "2025-02-03T15:38:59Z",
+    "closedAt": "2025-02-03T15:39:09Z",
+    "mergedAt": "2025-02-03T15:39:09Z"
+  },
+  {
+    "repository": "firstcontributions/first-contributions",
+    "number": 78013,
+    "title": "Add Rajvir Singh to Contributors list",
+    "url": "https://github.com/firstcontributions/first-contributions/pull/78013",
+    "status": "merged",
+    "openedAt": "2023-12-12T09:27:49Z",
+    "closedAt": "2023-12-12T09:28:03Z",
+    "mergedAt": "2023-12-12T09:28:03Z"
+  }
+]

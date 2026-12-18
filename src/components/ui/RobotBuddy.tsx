@@ -117,6 +117,9 @@ export function RobotBuddy() {
     } else if (pathname.startsWith("/projects/")) {
       pageMessage = "Wow, diving into the details!";
       pageEmotion = "curious";
+    } else if (pathname === "/open-source") {
+      pageMessage = "Let's ship some open-source fixes!";
+      pageEmotion = "excited";
     } else if (pathname === "/experience") {
       pageMessage = "Lots of great experience here!";
       pageEmotion = "smile";
