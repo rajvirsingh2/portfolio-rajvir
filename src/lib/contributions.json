@@ -1,5 +1,25 @@
 [
   {
+    "repository": "commons-app/apps-android-commons",
+    "number": 7637,
+    "title": "nearby: identify bookmarked locations by Wikidata ID",
+    "url": "https://github.com/commons-app/apps-android-commons/pull/7637",
+    "status": "open",
+    "openedAt": "2026-12-20T10:05:44Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "scribe-org/Scribe-Android",
+    "number": 900,
+    "title": "fix(keyboard): avoid crashes from incomplete language databases",
+    "url": "https://github.com/scribe-org/Scribe-Android/pull/900",
+    "status": "open",
+    "openedAt": "2026-12-20T05:02:52Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
     "repository": "wikimedia/apps-android-wikipedia",
     "number": 7282,
     "title": "Fix game countdown across daylight-saving transitions",
