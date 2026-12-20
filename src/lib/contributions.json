@@ -14,10 +14,10 @@
     "number": 7620,
     "title": "bookmarks: preserve Commons categories in backups",
     "url": "https://github.com/commons-app/apps-android-commons/pull/7620",
-    "status": "open",
+    "status": "merged",
     "openedAt": "2026-12-17T16:06:22Z",
-    "closedAt": null,
-    "mergedAt": null
+    "closedAt": "2026-12-19T00:34:41Z",
+    "mergedAt": "2026-12-19T00:34:41Z"
   },
   {
     "repository": "commons-app/apps-android-commons",
