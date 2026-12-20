@@ -4,10 +4,10 @@
     "number": 7637,
     "title": "nearby: identify bookmarked locations by Wikidata ID",
     "url": "https://github.com/commons-app/apps-android-commons/pull/7637",
-    "status": "open",
+    "status": "merged",
     "openedAt": "2026-12-20T10:05:44Z",
-    "closedAt": null,
-    "mergedAt": null
+    "closedAt": "2026-12-20T13:18:07Z",
+    "mergedAt": "2026-12-20T13:18:07Z"
   },
   {
     "repository": "scribe-org/Scribe-Android",
