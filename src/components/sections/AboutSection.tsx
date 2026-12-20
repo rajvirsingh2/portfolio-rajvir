@@ -1,18 +1,44 @@
-import { experiences, projects, skills } from "@/lib/data";
+import { achievements, skills } from "@/lib/data";
 import { ArrowUpRight } from "lucide-react";
 
 const categories = [
-  { id: "mobile", label: "Mobile" },
+  { id: "languages", label: "Languages" },
   { id: "backend", label: "Backend" },
-  { id: "devops", label: "Cloud & DevOps" },
-  { id: "ml", label: "Machine learning" },
+  { id: "mobile", label: "Mobile" },
+  { id: "ml", label: "AI & research" },
+  { id: "testing", label: "Testing" },
+  { id: "devops", label: "Cloud & tooling" },
   { id: "tools", label: "Tools" },
 ];
 
-const expertise = [
-  { title: "Backend systems", description: "Go microservices, PostgreSQL and Redis, with an emphasis on reliability and performance." },
-  { title: "Mobile engineering", description: "Offline-first Kotlin and Jetpack Compose apps, with MVI architecture and careful attention to the user experience." },
-  { title: "ML research", description: "Continual learning for evolving deepfake threats, unsupervised pipelines and mitigating catastrophic forgetting." },
+const thesisWork = [
+  {
+    title: "System E",
+    detail: "A 13-feature logistic-regression gate predicts when a RAG draft needs verification; local inference takes 1.04 ms with zero LLM tokens.",
+  },
+  {
+    title: "Balanced preset · HotpotQA",
+    detail: "39.9% fewer tokens and 55.2% lower latency than full Agentic RAG, with no statistically significant quality difference.",
+  },
+  {
+    title: "Validation",
+    detail: "50-answer human audit and a 200-question held-out evaluation; a rewrite-only action is planned for Phase IV.",
+  },
+];
+
+const recentWork = [
+  {
+    title: "Android at ACASS",
+    description: "Charter booking, 1:1 messaging, and voice calls—plus the async state and network edges that make them reliable.",
+  },
+  {
+    title: "Continual learning",
+    description: "Testing how a deepfake detector handles new domains without losing what it learned before.",
+  },
+  {
+    title: "Twaran-25",
+    description: "Led a four-person team building the sports festival app, including live schedules, leaderboards, and campus navigation.",
+  },
 ];
 
 export default function AboutSection() {
@@ -22,32 +48,36 @@ export default function AboutSection() {
       <div className="grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:gap-16 mb-16">
         <div>
           <p className="font-display text-2xl sm:text-4xl leading-tight tracking-tight max-w-2xl mb-6">
-            My background is in backend engineering and Android development, with research in continual learning.
+            I&apos;m studying Information Technology at IIIT Gwalior. Most days I&apos;m working through an Android flow, a backend problem, or a research result that needs another look.
           </p>
           <p className="text-base sm:text-lg leading-relaxed text-foreground/75 max-w-xl">
-            I&apos;m pursuing an integrated B.Tech + M.Tech in Information Technology at IIIT Gwalior (2022–2027). I&apos;ve worked as a software development intern, researched deepfake detection, and led a four-person Android team.
+            At ACASS, I worked on charter bookings and real-time messaging and calls. For my M.Tech thesis, I built a local classifier that decides when a RAG draft needs the more expensive verification loop.
           </p>
+          <div className="mt-7 border-l-2 border-accent pl-4">
+            <p className="text-xs uppercase tracking-[.14em] text-foreground/60">Currently studying</p>
+            <p className="font-medium mt-1">Integrated B.Tech + M.Tech in Information Technology</p>
+            <p className="text-sm text-foreground/65 mt-1">ABV-IIITM, Gwalior · expected May 2027</p>
+          </div>
         </div>
         <div className="border-t lg:border-t-0 lg:border-l border-foreground/20 pt-6 lg:pt-0 lg:pl-10">
-          <div className="grid grid-cols-2 gap-5 mb-7">
-            <div>
-              <p className="font-display text-5xl font-semibold tracking-tight text-blue-ink">{projects.length}+</p>
-              <p className="text-sm mt-2 text-foreground/75">Projects shipped</p>
-            </div>
-            <div>
-              <p className="font-display text-5xl font-semibold tracking-tight text-accent">{experiences.length}</p>
-              <p className="text-sm mt-2 text-foreground/75">Internships</p>
-            </div>
-          </div>
-          <p className="text-sm leading-relaxed text-foreground/75 mb-6"><span className="font-semibold text-foreground">Amazon ML Summer School, 2025 &amp; 2026.</span> Selected among the top 3,000 of 100,000+ applicants.</p>
-          <a href="#contact" className="editorial-link" data-hover>Let&apos;s work together <ArrowUpRight className="w-4 h-4" /></a>
+          <p className="text-xs uppercase tracking-[.14em] text-accent mb-2">M.Tech thesis · Phase III</p>
+          <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight mb-4">Quantifying the Agentic Tax</h3>
+          <ul className="divide-y divide-foreground/15 border-y border-foreground/15">
+            {thesisWork.map((item) => (
+              <li key={item.title} className="py-3">
+                <h4 className="text-sm font-semibold mb-1">{item.title}</h4>
+                <p className="text-sm leading-relaxed text-foreground/70">{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+          <a href="#contact" className="editorial-link mt-6" data-hover>Say hello <ArrowUpRight className="w-4 h-4" /></a>
         </div>
       </div>
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div>
-          <h3 className="font-display font-semibold text-xl mb-4">What I work on</h3>
+          <h3 className="font-display font-semibold text-xl mb-4">Things I&apos;ve been working on</h3>
           <div className="divide-y divide-foreground/20 border-y border-foreground/20">
-            {expertise.map((item) => (
+            {recentWork.map((item) => (
               <div key={item.title} className="py-4">
                 <h4 className="font-semibold text-base mb-1.5">{item.title}</h4>
                 <p className="text-sm leading-relaxed text-foreground/75">{item.description}</p>
@@ -56,7 +86,7 @@ export default function AboutSection() {
           </div>
         </div>
         <div>
-          <h3 className="font-display font-semibold text-xl mb-4">Tools I use</h3>
+          <h3 className="font-display font-semibold text-xl mb-4">Tools I reach for</h3>
           <dl className="divide-y divide-foreground/20 border-y border-foreground/20">
             {categories.map((category) => (
               <div key={category.id} className="grid grid-cols-[6.5rem_1fr] sm:grid-cols-[9rem_1fr] gap-3 py-3.5">
@@ -66,6 +96,17 @@ export default function AboutSection() {
             ))}
           </dl>
         </div>
+      </div>
+      <div className="mt-14 border-t border-foreground/20 pt-6">
+        <h3 className="font-display font-semibold text-xl mb-5">A few things outside the code</h3>
+        <ul className="grid gap-x-8 gap-y-5 sm:grid-cols-2 lg:grid-cols-3">
+          {achievements.map((achievement) => (
+            <li key={achievement.title}>
+              <h4 className="font-semibold text-sm mb-1.5">{achievement.title}</h4>
+              <p className="text-sm leading-relaxed text-foreground/70">{achievement.detail}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

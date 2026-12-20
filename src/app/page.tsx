@@ -30,7 +30,19 @@ export default function HomePage() {
               </div>
             </div>
 
-            <WorkFolio />
+            <div className="hero-visual">
+              <div className="hero-orbit-art" aria-hidden="true">
+                <span className="hero-orbit-ring" />
+                <span className="hero-orbit-core" />
+                <span className="hero-orbit-satellite" />
+              </div>
+              <div className="hero-visual-note" aria-hidden="true">
+                <span>FIELD NOTES</span>
+                <span>BUILD · RESEARCH · REPEAT</span>
+              </div>
+              <WorkFolio />
+              <p className="hero-visual-caption"><span>PERSONAL ARCHIVE</span> A few things I&apos;ve been making</p>
+            </div>
           </div>
           <div className="hero-footer">
             <span className="inline-flex items-center gap-2"><span className="availability-dot" aria-hidden="true" /> Available for internships and freelance work</span>

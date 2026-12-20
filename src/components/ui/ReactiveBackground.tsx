@@ -104,9 +104,12 @@ export function ReactiveBackground() {
   return (
     <div ref={reveal} className="liquid-reveal" aria-hidden="true">
       <div className="liquid-grid" />
+      <div className="liquid-orbit" />
       <div className="liquid-type">
-        RAJVIR<br />SINGH
+        <span>RAJVIR</span>
+        <span className="liquid-type-accent">SINGH.</span>
       </div>
+      <div className="liquid-caption"><span>IDEAS IN MOTION</span><span>RS / PORTFOLIO</span></div>
       <div className="liquid-colour" />
     </div>
   );

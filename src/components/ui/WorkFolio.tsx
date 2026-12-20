@@ -6,7 +6,7 @@ import { projects, type Project } from "@/lib/data";
 import { contributions, isExternalContribution } from "@/lib/contributions";
 
 const buildProject = projects.find((project) => project.slug === "ascend");
-const researchProject = projects.find((project) => project.slug === "deepfake-detection");
+const researchProject = projects.find((project) => project.slug === "rag-verification");
 const external = contributions.filter(isExternalContribution);
 const latestContribution = external[0];
 const mergedCount = external.filter((pr) => pr.status === "merged").length;
@@ -32,11 +32,11 @@ function BuildPage({ project }: { project: Project }) {
       <h3 className="folio-title">{project.title}</h3>
       <p className="folio-description">{project.description}</p>
       <div className="folio-diagram" aria-label="Ascend architecture: Android client, Go API gateway, and Phi-3 LoRA engine">
-        <div className="folio-diagram-node"><strong>Android</strong><span>Kotlin · Room</span></div>
+        <div className="folio-diagram-node"><strong>Android</strong><span>Kotlin · Compose</span></div>
         <ArrowRight className="folio-diagram-arrow" aria-hidden="true" />
-        <div className="folio-diagram-node"><strong>Gateway</strong><span>Go API</span></div>
+        <div className="folio-diagram-node"><strong>Go API</strong><span>PostgreSQL 16</span></div>
         <ArrowRight className="folio-diagram-arrow" aria-hidden="true" />
-        <div className="folio-diagram-node"><strong>AI engine</strong><span>Phi-3 · LoRA</span></div>
+        <div className="folio-diagram-node"><strong>Quest engine</strong><span>Redis · Phi-3 QLoRA</span></div>
       </div>
       <div className="folio-page-footer"><ProjectLink project={project} /></div>
     </>
@@ -46,12 +46,12 @@ function BuildPage({ project }: { project: Project }) {
 function ResearchPage({ project }: { project: Project }) {
   return (
     <>
-      <p className="folio-meta">{project.period} · Thesis research</p>
+      <p className="folio-meta">{project.tagline}</p>
       <h3 className="folio-title">{project.title}</h3>
-      <p className="folio-description">Investigating how models can learn new deepfake patterns without forgetting previously learned ones.</p>
+      <p className="folio-description">{project.description}</p>
       <div className="folio-research-result">
-        <span className="folio-result-number">98.9<span>%</span></span>
-        <p>In-domain detection accuracy achieved with A-GEM.</p>
+        <span className="folio-result-number">39.9<span>%</span></span>
+        <p>fewer tokens than full Agentic RAG on HotpotQA, with no significant quality difference.</p>
       </div>
       <div className="folio-page-footer"><ProjectLink project={project} /></div>
     </>

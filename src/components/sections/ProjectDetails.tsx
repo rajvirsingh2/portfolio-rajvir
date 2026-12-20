@@ -10,7 +10,7 @@ export default function ProjectDetails({ project }: { project: Project }) {
         </div>
         <div className="flex flex-wrap gap-3">
           {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="editorial-button border-foreground/60 hover:bg-foreground hover:text-background" data-hover>View source <ArrowUpRight className="w-4 h-4" /></a>}
-          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="editorial-button border-foreground/60 hover:bg-foreground hover:text-background" data-hover>{project.slug === "deepfake-detection" ? "Read full report" : "Live demo"} <ArrowUpRight className="w-4 h-4" /></a>}
+          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="editorial-button border-foreground/60 hover:bg-foreground hover:text-background" data-hover>{project.slug === "deepfake-detection" ? "Read full report" : project.slug === "kotlin-cli" ? "View Docker image" : "Live demo"} <ArrowUpRight className="w-4 h-4" /></a>}
         </div>
       </div>
       <div className="border-t lg:border-l lg:border-t-0 border-foreground/25 pt-5 lg:pt-0 lg:pl-6">

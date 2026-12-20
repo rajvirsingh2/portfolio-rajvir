@@ -20,7 +20,7 @@ export default function ProjectsSection() {
   return (
     <div className="editorial-container">
       <h2 className="chapter-heading mb-5">Selected <em>work.</em></h2>
-      <p className="text-lg leading-relaxed text-foreground/80 max-w-2xl mb-10">Android apps, backend services, an ML research thesis and a developer toolkit. Open a project for the details.</p>
+      <p className="text-lg leading-relaxed text-foreground/80 max-w-2xl mb-10">An Android habit RPG, two research projects, a sports-fest app, and a CLI toolkit I shipped on Docker Hub.</p>
       <div className="divide-y divide-foreground/30 border-y border-foreground/30">
         {projects.map((project) => (
           <details id={`project-${project.slug}`} key={project.slug} className="project-details group relative">

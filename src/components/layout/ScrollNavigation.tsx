@@ -43,10 +43,11 @@ function updateFlight(content: HTMLElement, bounds: DOMRect, index: number, view
   const entering = incoming >= outgoing;
   const direction = entering ? 1 : -1;
   const side = index % 2 === 0 ? 1 : -1;
-  // A cubic easing keeps the panels nearly flat around the reading position.
+  // Keep the chapter settled while it is readable, then ease it into the next plane.
   const depth = distance * distance * (3 - 2 * distance);
+  const roll = side * direction * 3.5 * depth;
   content.style.transformOrigin = entering ? "center top" : "center bottom";
-  content.style.transform = `perspective(1450px) translate3d(${(side * direction * 60 * depth).toFixed(2)}px, ${(direction * 84 * depth).toFixed(2)}px, ${(-490 * depth).toFixed(2)}px) rotateX(${(-direction * 24 * depth).toFixed(2)}deg) rotateY(${(side * direction * 10 * depth).toFixed(2)}deg)`;
+  content.style.transform = `perspective(1280px) translate3d(${(side * direction * 84 * depth).toFixed(2)}px, ${(direction * 108 * depth).toFixed(2)}px, ${(-610 * depth).toFixed(2)}px) scale(${(1 - 0.035 * depth).toFixed(3)}) rotateX(${(-direction * 30 * depth).toFixed(2)}deg) rotateY(${(side * direction * 14 * depth).toFixed(2)}deg) rotateZ(${roll.toFixed(2)}deg)`;
   content.style.opacity = (1 - 0.24 * depth).toFixed(3);
 }
 

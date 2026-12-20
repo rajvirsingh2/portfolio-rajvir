@@ -4,7 +4,7 @@ export default function ExperienceSection() {
   return (
     <div className="editorial-container border-t border-foreground/20">
       <h2 className="chapter-heading mb-5">Experience.</h2>
-      <p className="text-base sm:text-lg text-foreground/75 leading-relaxed max-w-xl mb-10">My work so far across Android development, research and leading a small engineering team.</p>
+      <p className="text-base sm:text-lg text-foreground/75 leading-relaxed max-w-xl mb-10">I&apos;ve worked on Android booking and calling flows, studied continual learning for deepfake detection, and led the team behind Twaran-25.</p>
       <ol className="border-y border-foreground/20 divide-y divide-foreground/20">
         {experiences.map((experience) => (
           <li key={`${experience.company}-${experience.role}`} className="grid sm:grid-cols-[12rem_1fr] gap-4 sm:gap-10 py-7 sm:py-9">
