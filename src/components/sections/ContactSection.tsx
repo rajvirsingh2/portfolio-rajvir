@@ -14,15 +14,14 @@ const socials = [
 ];
 
 export default function ContactSection() {
-  const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "error">("idle");
 
   const copyEmail = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
+      setCopyStatus("copied");
     } catch {
-      // The email link is available when clipboard access is unavailable.
+      setCopyStatus("error");
     }
   };
 
@@ -36,10 +35,13 @@ export default function ContactSection() {
             {email} <ArrowUpRight className="w-5 h-5 shrink-0" />
           </a>
           <div className="flex flex-wrap gap-4 items-center mt-5">
-            <button type="button" data-hover onClick={copyEmail} aria-label={copied ? "Email copied" : "Copy email to clipboard"} className="editorial-button border-foreground/60 hover:bg-foreground hover:text-background cursor-pointer">
-              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />} {copied ? "Copied" : "Copy email"}
+            <button type="button" data-hover onClick={copyEmail} aria-label={copyStatus === "copied" ? "Email copied to clipboard" : copyStatus === "error" ? "Try copying email again" : "Copy email to clipboard"} className="editorial-button border-foreground/60 hover:bg-foreground hover:text-background cursor-pointer">
+              {copyStatus === "copied" ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />} {copyStatus === "copied" ? "Copied" : "Copy email"}
             </button>
             <span className="text-sm text-foreground/80">Usually reply within a day.</span>
+            <span role="status" aria-live="polite" aria-atomic="true" className="text-sm text-foreground/85">
+              {copyStatus === "copied" ? "Email address copied." : copyStatus === "error" ? "Could not copy. Select the email address above instead." : ""}
+            </span>
           </div>
         </div>
         <div className="min-w-0">

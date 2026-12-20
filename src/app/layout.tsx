@@ -47,6 +47,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} ${spaceGrotesk.variable} ${editorial.variable} antialiased`} suppressHydrationWarning>
       <body className="min-h-screen">
+        <a className="skip-to-content" href="#main-content">Skip to content</a>
         {/* Honor the visitor's stored preference before the page paints. */}
         <Script id="theme-init" strategy="beforeInteractive">
           {`(function(){try{var t=localStorage.getItem('theme');var c=document.documentElement.classList;if(t==='light')c.remove('dark');else if(t==='dark')c.add('dark');}catch(e){}})();`}
@@ -54,7 +55,7 @@ export default function RootLayout({
         <ScrollNavigation>
           <Navbar />
           <ReactiveBackground />
-          <main className="pt-20">{children}</main>
+          <main id="main-content" tabIndex={-1} className="pt-20">{children}</main>
         </ScrollNavigation>
         <div className="site-intro" aria-hidden="true">
           <span className="site-intro-mark">RS<span>.</span></span>

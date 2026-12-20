@@ -180,7 +180,8 @@
   color: var(--foreground);
 }
 .project-details summary::-webkit-details-marker { display: none; }
-.project-details[open] { background: rgba(0,0,0,.08); }
+.project-details[open] { background: rgba(0,0,0,.08); box-shadow: inset 3px 0 var(--accent); }
+.project-details[open] summary h3 { color: var(--accent); }
 
 .liquid-reveal {
   position: fixed;
@@ -284,10 +285,33 @@
   line-height: .96;
 }
 .portfolio-navbar { background: var(--background); border-bottom: 1px solid var(--card-border); }
+.portfolio-navbar::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left center;
+  pointer-events: none;
+}
+.skip-to-content {
+  position: fixed;
+  top: .5rem;
+  left: .5rem;
+  z-index: 300;
+  padding: .7rem 1rem;
+  color: var(--background);
+  background: var(--foreground);
+  border: 2px solid var(--accent);
+  transform: translateY(calc(-100% - 1rem));
+  transition: transform .16s ease;
+}
+.skip-to-content:focus-visible { transform: translateY(0); }
 .nav-text-link { display: inline-flex; align-items: center; height: 100%; padding: 0 .5rem; border-bottom: 2px solid transparent; font-size: .8rem; font-weight: 500; white-space: nowrap; color: rgba(var(--fg-rgb), .72); transition: color .2s, border-color .2s; }
 .nav-text-link:hover, .nav-icon-link:hover { color: var(--accent); }
 .nav-text-link.nav-current { color: var(--accent); border-bottom-color: var(--accent); }
-.nav-icon-link { width: 37px; height: 42px; place-items: center; border-bottom: 2px solid transparent; color: rgba(var(--fg-rgb), .72); transition: color .2s, border-color .2s; }
+.nav-icon-link { width: 44px; height: 44px; place-items: center; border-bottom: 2px solid transparent; color: rgba(var(--fg-rgb), .72); transition: color .2s, border-color .2s; }
 .nav-icon-link.nav-current { color: var(--accent); border-bottom-color: var(--accent); }
 .hero-container { padding-block: clamp(3rem, 7vw, 6rem) 2.5rem; }
 .hero-layout { position: relative; isolation: isolate; }

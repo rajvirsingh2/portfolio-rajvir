@@ -66,6 +66,9 @@ export function ScrollNavigation({ children }: { children: ReactNode }) {
     const update = () => {
       frame = 0;
       const viewport = window.innerHeight;
+      const scrollableHeight = document.documentElement.scrollHeight - viewport;
+      const scrollProgress = scrollableHeight > 0 ? clamp(window.scrollY / scrollableHeight) : 0;
+      document.documentElement.style.setProperty("--scroll-progress", scrollProgress.toFixed(4));
       const readingLine = Math.min(170, viewport * 0.3);
       let current: SectionId = "home";
       const bounds = sections.map((section) => section.element?.getBoundingClientRect());
