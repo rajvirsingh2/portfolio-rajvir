@@ -1,6 +1,16 @@
 [
   {
     "repository": "commons-app/apps-android-commons",
+    "number": 7644,
+    "title": "depicts: preserve metadata when editing statements",
+    "url": "https://github.com/commons-app/apps-android-commons/pull/7644",
+    "status": "merged",
+    "openedAt": "2026-12-21T05:23:29Z",
+    "closedAt": "2026-12-21T06:56:06Z",
+    "mergedAt": "2026-12-21T06:56:06Z"
+  },
+  {
+    "repository": "commons-app/apps-android-commons",
     "number": 7637,
     "title": "nearby: identify bookmarked locations by Wikidata ID",
     "url": "https://github.com/commons-app/apps-android-commons/pull/7637",
