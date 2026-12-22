@@ -1,5 +1,45 @@
 [
   {
+    "repository": "commons-app/apps-android-commons",
+    "number": 7649,
+    "title": "delete: preserve existing deletion discussions",
+    "url": "https://github.com/commons-app/apps-android-commons/pull/7649",
+    "status": "open",
+    "openedAt": "2026-12-22T07:18:22Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "commons-app/apps-android-commons",
+    "number": 7644,
+    "title": "depicts: preserve metadata when editing statements",
+    "url": "https://github.com/commons-app/apps-android-commons/pull/7644",
+    "status": "merged",
+    "openedAt": "2026-12-21T05:23:29Z",
+    "closedAt": "2026-12-21T06:56:06Z",
+    "mergedAt": "2026-12-21T06:56:06Z"
+  },
+  {
+    "repository": "commons-app/apps-android-commons",
+    "number": 7637,
+    "title": "nearby: identify bookmarked locations by Wikidata ID",
+    "url": "https://github.com/commons-app/apps-android-commons/pull/7637",
+    "status": "merged",
+    "openedAt": "2026-12-20T10:05:44Z",
+    "closedAt": "2026-12-20T13:18:07Z",
+    "mergedAt": "2026-12-20T13:18:07Z"
+  },
+  {
+    "repository": "scribe-org/Scribe-Android",
+    "number": 900,
+    "title": "fix(keyboard): avoid crashes from incomplete language databases",
+    "url": "https://github.com/scribe-org/Scribe-Android/pull/900",
+    "status": "open",
+    "openedAt": "2026-12-20T05:02:52Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
     "repository": "wikimedia/apps-android-wikipedia",
     "number": 7282,
     "title": "Fix game countdown across daylight-saving transitions",
