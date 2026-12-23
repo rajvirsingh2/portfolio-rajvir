@@ -1,5 +1,75 @@
 [
   {
+    "repository": "LFDT-web3j/web3j",
+    "number": 2351,
+    "title": "fix: reject unsupported typed transaction chain IDs",
+    "url": "https://github.com/LFDT-web3j/web3j/pull/2351",
+    "status": "open",
+    "openedAt": "2026-12-23T13:24:03Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "rajvirsingh2/web3j",
+    "number": 1,
+    "title": "fix: reject unsupported typed transaction chain IDs",
+    "url": "https://github.com/rajvirsingh2/web3j/pull/1",
+    "status": "closed",
+    "openedAt": "2026-12-23T13:22:41Z",
+    "closedAt": "2026-12-23T13:24:08Z",
+    "mergedAt": null
+  },
+  {
+    "repository": "open-telemetry/opentelemetry-android",
+    "number": 2416,
+    "title": "Fix Activity lifecycle screen attribution for distinct Activity instances",
+    "url": "https://github.com/open-telemetry/opentelemetry-android/pull/2416",
+    "status": "open",
+    "openedAt": "2026-12-23T06:35:32Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "open-telemetry/opentelemetry-android",
+    "number": 2415,
+    "title": "Fix Activity lifecycle screen attribution for distinct Activity instances",
+    "url": "https://github.com/open-telemetry/opentelemetry-android/pull/2415",
+    "status": "closed",
+    "openedAt": "2026-12-23T06:32:08Z",
+    "closedAt": "2026-12-23T06:35:27Z",
+    "mergedAt": null
+  },
+  {
+    "repository": "rajvirsingh2/rajvirsingh2",
+    "number": 2,
+    "title": "Make profile README cute and pastel",
+    "url": "https://github.com/rajvirsingh2/rajvirsingh2/pull/2",
+    "status": "merged",
+    "openedAt": "2026-12-23T05:04:33Z",
+    "closedAt": "2026-12-23T05:04:42Z",
+    "mergedAt": "2026-12-23T05:04:42Z"
+  },
+  {
+    "repository": "rajvirsingh2/rajvirsingh2",
+    "number": 1,
+    "title": "Refresh GitHub profile README",
+    "url": "https://github.com/rajvirsingh2/rajvirsingh2/pull/1",
+    "status": "merged",
+    "openedAt": "2026-12-23T05:01:49Z",
+    "closedAt": "2026-12-23T05:02:00Z",
+    "mergedAt": "2026-12-23T05:02:00Z"
+  },
+  {
+    "repository": "scribe-org/Scribe-Android",
+    "number": 909,
+    "title": "Feat/clipboard image suggestions",
+    "url": "https://github.com/scribe-org/Scribe-Android/pull/909",
+    "status": "open",
+    "openedAt": "2026-12-22T13:16:01Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
     "repository": "commons-app/apps-android-commons",
     "number": 7649,
     "title": "delete: preserve existing deletion discussions",
@@ -34,10 +104,10 @@
     "number": 900,
     "title": "fix(keyboard): avoid crashes from incomplete language databases",
     "url": "https://github.com/scribe-org/Scribe-Android/pull/900",
-    "status": "open",
+    "status": "merged",
     "openedAt": "2026-12-20T05:02:52Z",
-    "closedAt": null,
-    "mergedAt": null
+    "closedAt": "2026-12-22T21:30:24Z",
+    "mergedAt": "2026-12-22T21:30:24Z"
   },
   {
     "repository": "wikimedia/apps-android-wikipedia",
