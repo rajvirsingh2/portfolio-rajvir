@@ -1,5 +1,15 @@
 [
   {
+    "repository": "scribe-org/Scribe-Android",
+    "number": 926,
+    "title": "Fix/localize clipboard image paste",
+    "url": "https://github.com/scribe-org/Scribe-Android/pull/926",
+    "status": "open",
+    "openedAt": "2026-12-24T15:14:03Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
     "repository": "LFDT-web3j/web3j",
     "number": 2351,
     "title": "fix: reject unsupported typed transaction chain IDs",
@@ -64,20 +74,20 @@
     "number": 909,
     "title": "Feat/clipboard image suggestions",
     "url": "https://github.com/scribe-org/Scribe-Android/pull/909",
-    "status": "open",
+    "status": "merged",
     "openedAt": "2026-12-22T13:16:01Z",
-    "closedAt": null,
-    "mergedAt": null
+    "closedAt": "2026-12-24T08:18:58Z",
+    "mergedAt": "2026-12-24T08:18:58Z"
   },
   {
     "repository": "commons-app/apps-android-commons",
     "number": 7649,
     "title": "delete: preserve existing deletion discussions",
     "url": "https://github.com/commons-app/apps-android-commons/pull/7649",
-    "status": "open",
+    "status": "merged",
     "openedAt": "2026-12-22T07:18:22Z",
-    "closedAt": null,
-    "mergedAt": null
+    "closedAt": "2026-12-23T14:47:25Z",
+    "mergedAt": "2026-12-23T14:47:25Z"
   },
   {
     "repository": "commons-app/apps-android-commons",
