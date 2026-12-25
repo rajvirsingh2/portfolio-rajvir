@@ -1,13 +1,43 @@
 [
   {
+    "repository": "rajvirsingh2/meshery",
+    "number": 2,
+    "title": "feat(ui): synchronize Designs view with URL history",
+    "url": "https://github.com/rajvirsingh2/meshery/pull/2",
+    "status": "closed",
+    "openedAt": "2026-12-25T11:46:19Z",
+    "closedAt": "2026-12-25T14:36:43Z",
+    "mergedAt": null
+  },
+  {
+    "repository": "meshery/meshery",
+    "number": 26888,
+    "title": "fix(ui): synchronize designs view with browser history",
+    "url": "https://github.com/meshery/meshery/pull/26888",
+    "status": "open",
+    "openedAt": "2026-12-25T11:15:15Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "rajvirsingh2/meshery",
+    "number": 1,
+    "title": "fix(ui): improve designs history view",
+    "url": "https://github.com/rajvirsingh2/meshery/pull/1",
+    "status": "closed",
+    "openedAt": "2026-12-25T10:25:43Z",
+    "closedAt": "2026-12-25T10:33:45Z",
+    "mergedAt": null
+  },
+  {
     "repository": "scribe-org/Scribe-Android",
     "number": 926,
     "title": "Fix/localize clipboard image paste",
     "url": "https://github.com/scribe-org/Scribe-Android/pull/926",
-    "status": "open",
+    "status": "merged",
     "openedAt": "2026-12-24T15:14:03Z",
-    "closedAt": null,
-    "mergedAt": null
+    "closedAt": "2026-12-25T07:43:35Z",
+    "mergedAt": "2026-12-25T07:43:35Z"
   },
   {
     "repository": "LFDT-web3j/web3j",
