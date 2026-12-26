@@ -1,5 +1,45 @@
 [
   {
+    "repository": "meshery/meshery",
+    "number": 26969,
+    "title": "[UI] Report failed Kubernetes dry runs accurately in the compatibility matrix",
+    "url": "https://github.com/meshery/meshery/pull/26969",
+    "status": "open",
+    "openedAt": "2026-12-26T10:56:03Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "scribe-org/Scribe-Android",
+    "number": 946,
+    "title": "Fix/password punctuation spacing",
+    "url": "https://github.com/scribe-org/Scribe-Android/pull/946",
+    "status": "open",
+    "openedAt": "2026-12-26T10:47:55Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "commons-app/apps-android-commons",
+    "number": 7676,
+    "title": "Remove GPS coordinates from PNG files before upload",
+    "url": "https://github.com/commons-app/apps-android-commons/pull/7676",
+    "status": "open",
+    "openedAt": "2026-12-26T09:25:58Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "meshery/meshery",
+    "number": 26941,
+    "title": "fix(server): handle Unicode escapes in component schema regexes",
+    "url": "https://github.com/meshery/meshery/pull/26941",
+    "status": "merged",
+    "openedAt": "2026-12-26T05:22:40Z",
+    "closedAt": "2026-12-26T07:46:23Z",
+    "mergedAt": "2026-12-26T07:46:23Z"
+  },
+  {
     "repository": "rajvirsingh2/meshery",
     "number": 2,
     "title": "feat(ui): synchronize Designs view with URL history",
@@ -14,10 +54,10 @@
     "number": 26888,
     "title": "fix(ui): synchronize designs view with browser history",
     "url": "https://github.com/meshery/meshery/pull/26888",
-    "status": "open",
+    "status": "merged",
     "openedAt": "2026-12-25T11:15:15Z",
-    "closedAt": null,
-    "mergedAt": null
+    "closedAt": "2026-12-26T04:55:54Z",
+    "mergedAt": "2026-12-26T04:55:54Z"
   },
   {
     "repository": "rajvirsingh2/meshery",
