@@ -1,23 +1,63 @@
 [
   {
     "repository": "meshery/meshery",
+    "number": 27261,
+    "title": "fix(server): accept request-scoped token in PublishSmiResults",
+    "url": "https://github.com/meshery/meshery/pull/27261",
+    "status": "merged",
+    "openedAt": "2026-12-28T03:39:11Z",
+    "closedAt": "2026-12-28T04:08:50Z",
+    "mergedAt": "2026-12-28T04:08:49Z"
+  },
+  {
+    "repository": "meshery/meshery",
+    "number": 27192,
+    "title": "fix(server): stop sharing request tokens via global viper opt-token",
+    "url": "https://github.com/meshery/meshery/pull/27192",
+    "status": "merged",
+    "openedAt": "2026-12-27T16:39:58Z",
+    "closedAt": "2026-12-27T17:47:55Z",
+    "mergedAt": "2026-12-27T17:47:55Z"
+  },
+  {
+    "repository": "open-telemetry/opentelemetry-android",
+    "number": 2419,
+    "title": "Fix missed slow and frozen frames by measuring total frame duration",
+    "url": "https://github.com/open-telemetry/opentelemetry-android/pull/2419",
+    "status": "open",
+    "openedAt": "2026-12-26T17:43:58Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "meshery/meshery",
+    "number": 27020,
+    "title": "fix(server): preserve load test CA cert and isolate request on disconnect",
+    "url": "https://github.com/meshery/meshery/pull/27020",
+    "status": "merged",
+    "openedAt": "2026-12-26T17:13:17Z",
+    "closedAt": "2026-12-26T18:16:31Z",
+    "mergedAt": "2026-12-26T18:16:31Z"
+  },
+  {
+    "repository": "meshery/meshery",
     "number": 26969,
     "title": "[UI] Report failed Kubernetes dry runs accurately in the compatibility matrix",
     "url": "https://github.com/meshery/meshery/pull/26969",
-    "status": "open",
+    "status": "merged",
     "openedAt": "2026-12-26T10:56:03Z",
-    "closedAt": null,
-    "mergedAt": null
+    "closedAt": "2026-12-26T12:31:30Z",
+    "mergedAt": "2026-12-26T12:31:30Z"
   },
   {
     "repository": "scribe-org/Scribe-Android",
     "number": 946,
     "title": "Fix/password punctuation spacing",
     "url": "https://github.com/scribe-org/Scribe-Android/pull/946",
-    "status": "open",
+    "status": "merged",
     "openedAt": "2026-12-26T10:47:55Z",
-    "closedAt": null,
-    "mergedAt": null
+    "closedAt": "2026-12-26T15:16:31Z",
+    "mergedAt": "2026-12-26T15:16:31Z"
   },
   {
     "repository": "commons-app/apps-android-commons",
