@@ -1,6 +1,16 @@
 [
   {
     "repository": "meshery/meshery",
+    "number": 27304,
+    "title": "fix(server): detach stale controller handlers on cluster move and guard identity",
+    "url": "https://github.com/meshery/meshery/pull/27304",
+    "status": "open",
+    "openedAt": "2026-12-28T08:32:32Z",
+    "closedAt": null,
+    "mergedAt": null
+  },
+  {
+    "repository": "meshery/meshery",
     "number": 27261,
     "title": "fix(server): accept request-scoped token in PublishSmiResults",
     "url": "https://github.com/meshery/meshery/pull/27261",
